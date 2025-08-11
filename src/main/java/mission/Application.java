@@ -1,9 +1,22 @@
 package mission;
 
-import api.Console;
+import mission.common.log.Log;
+import mission.common.log.LogLevel;
+import mission.presentation.ConsoleController;
+import mission.presentation.GlobalExceptionHandler;
 
+@Log(LogLevel.DEBUG)
 public class Application {
+
+    @Log(LogLevel.DEBUG)
     public static void main(String[] args) {
-        //TODO: 미션 구현
+        CompositionRoot compositionRoot = new CompositionRoot();
+        ConsoleController controller = compositionRoot.consoleController();
+
+        try {
+            controller.runOnce();
+        } catch (RuntimeException e) {
+            GlobalExceptionHandler.handle(e);
+        }
     }
 }
