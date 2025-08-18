@@ -17,4 +17,5 @@ public class Time {
 
     public int getHour() { return hour; }
     public int getMinute() { return minute; }
+    public int getTotalMinutes() { return totalMinutes; }
 }

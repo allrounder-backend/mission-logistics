@@ -1,14 +1,13 @@
 package mission;
 
-import api.Console;
-import mission.controller.Controller;
-import mission.service.Service;
+import mission.controller.TransportController;
+import mission.service.TransportService;
 
 public class Application {
     public static void main(String[] args) {
         //TODO: 미션 구현
-        Service service = new Service();
-        Controller controller = new Controller(service);
-        controller.play();
+        TransportService transportService = new TransportService();
+        TransportController transportController = new TransportController(transportService);
+        transportController.orderPlay();
     }
 }

@@ -10,4 +10,7 @@ public class InputView {
     public static String inputArrivalLocation() {
         return Console.readLine();
     }
+    public static String inputShippingInformation() {
+        return Console.readLine();
+    }
 }

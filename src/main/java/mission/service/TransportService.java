@@ -5,16 +5,11 @@ import static java.lang.Math.round;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import mission.model.Place;
-import mission.model.PlacesLoader;
+import mission.model.PlaceRepo;
 import mission.model.Time;
 
-public class Service {
-    private Map<Integer, Place> places;
-    {
-        places = PlacesLoader.loadFromCsv("src/main/resources/place.csv",
-                "src/main/resources/position.csv");
-    }
-    public Service() {}
+public class TransportService {
+    public TransportService() {}
 
     public Time predictTravelTime(Place departurePlace, Place arrivalPlace) {
         int speed = 60; // km/h
@@ -23,18 +18,6 @@ public class Service {
         int travelTotalMinutes = (int)round(distance / speed * 60);
         return new Time(travelTotalMinutes);
     }
-
-    public Place StringToPlace(String place) {
-        if (place == null || place.isBlank()) {
-            throw new IllegalArgumentException("입력한 장소명이 비어있습니다.");
-        }
-        final String trimmed = place.trim();
-        return places.values().stream()
-                .filter(p -> p.getName().equals(trimmed))
-                .findAny()
-                .orElseThrow(() -> new NoSuchElementException("해당 이름의 장소가 존재하지 않습니다: " + trimmed));
-    }
-
 
     private static double distance(double lat1, double lon1, double lat2, double lon2, String unit) {
 
