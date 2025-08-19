@@ -1,6 +1,9 @@
 package mission.controller;
 
-import java.util.NoSuchElementException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import mission.model.Place;
 import mission.model.PlaceRepo;
 import mission.model.PlacesLoader;
@@ -18,47 +21,35 @@ public class TransportController {
     }
 
     public void orderPlay() {
-        PlaceRepo placeRepo;
-        TransportParser transportParser;
-        String shippingInfoStr;
-        ShippingInformation shippingInformation;
-        int id;
-        Time travelTime;
-
-        placeRepo = new PlaceRepo(PlacesLoader.loadFromCsv(
+        ExecutorService executor = Executors.newFixedThreadPool(5);
+        PlaceRepo placeRepo = new PlaceRepo(PlacesLoader.loadFromCsv(
                 "src/main/resources/place.csv",
                 "src/main/resources/position.csv"));
-        transportParser = new TransportParser(placeRepo);
+        TransportParser transportParser = new TransportParser(placeRepo);
+        int id;
         id = 1;
 
         while(true){
-            OutputView.requestShippingInformation();
-            shippingInfoStr = InputView.inputShippingInformation();
-
             try {
-                shippingInformation = transportParser.parseShippingInformation(shippingInfoStr);
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-                break;
-            } catch (NoSuchElementException e) {
-                System.out.println(e.getMessage());
+                OutputView.requestShippingInformation();
+
+                String shippingInfoStr = InputView.inputShippingInformation();
+                ShippingInformation shippingInfo = transportParser.parseShippingInformation(shippingInfoStr);
+
+                Time travelTime = transportService.predictTravelTime(shippingInfo.startPlace(),
+                        shippingInfo.endPlace());
+
+                Thread t = new Thread(new ShippingThread(id, travelTime));
+                executor.submit(t);
+
+                id++;
+            } catch (Exception e) {
+                System.out.println("예외 발생: " + e.getMessage());
                 break;
             }
-
-            travelTime = transportService.predictTravelTime(shippingInformation.startPlace(),
-                    shippingInformation.endPlace());
-            OutputView.informShippingStart(id, travelTime.getHour(), travelTime.getMinute());
-
-            try {
-                Thread.sleep(travelTime.getTotalMinutes() / 3 * 1000L);
-            } catch (InterruptedException e) {
-                System.out.println(e.getMessage());
-            }
-
-            OutputView.informShippingEnd(id);
-            id++;
         }
 
+        executor.shutdown();
     }
 
     // 배송(이동 시간) 미션
