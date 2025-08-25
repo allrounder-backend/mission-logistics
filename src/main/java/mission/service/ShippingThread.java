@@ -1,4 +1,4 @@
-package mission.controller;
+package mission.service;
 
 import mission.model.Time;
 import mission.view.OutputView;

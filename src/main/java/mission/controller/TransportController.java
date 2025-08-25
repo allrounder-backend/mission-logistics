@@ -1,7 +1,5 @@
 package mission.controller;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import mission.model.Place;
@@ -9,6 +7,7 @@ import mission.model.PlaceRepo;
 import mission.model.PlacesLoader;
 import mission.model.ShippingInformation;
 import mission.model.Time;
+import mission.service.ShippingThread;
 import mission.service.TransportService;
 import mission.view.InputView;
 import mission.view.OutputView;
