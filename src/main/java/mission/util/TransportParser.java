@@ -1,4 +1,4 @@
-package mission.controller;
+package mission.util;
 
 import mission.model.Place;
 import mission.model.PlaceRepo;

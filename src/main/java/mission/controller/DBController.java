@@ -9,13 +9,14 @@ import mission.model.ShippingInformation;
 import mission.model.Time;
 import mission.service.ShippingThread;
 import mission.service.TransportService;
+import mission.util.TransportParser;
 import mission.view.InputView;
 import mission.view.OutputView;
 
 public class DBController {
     private TransportService transportService;
     private PlaceRepo placeRepo;
-    private TransportParser  transportParser;
+    private TransportParser transportParser;
 
     public DBController(TransportService transportService) {
         this.transportService = transportService;
@@ -42,8 +43,6 @@ public class DBController {
                 Thread t = new Thread(new ShippingThread(id, travelTime));
                 executor.submit(t);
 
-                //주문 id |주문자        |배송 시작 장소      |배송 도착 장소      |소요 시간      |
-                //1      |박호건        |봉화군청           |숭실대학교 정보과학관 |3시간 10분    |
                 logDatabase.insert(Integer.toString(id), shippingInfo.customerName(), shippingInfo.startPlace().getName(),
                             shippingInfo.endPlace().getName(), travelTime.getHour()+"시간 "+travelTime.getMinute()+"분");
 

@@ -1,5 +1,6 @@
 package mission.model;
 
+import java.util.Comparator;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
@@ -18,6 +19,13 @@ public class PlaceRepo {
         return places.values().stream()
                 .filter(p -> p.getName().equals(trimmed))
                 .findAny()
+                .or(() ->
+                       places.values().stream()
+                               .map(p -> Map.entry(p, TextSimilarity.similarity(p.getName(), trimmed)))
+                               .filter(e -> e.getValue() > 0.5)
+                               .max(Map.Entry.comparingByValue())
+                               .map(Map.Entry::getKey)
+                )
                 .orElseThrow(() -> new NoSuchElementException("NoSuchElementException: \"" + trimmed + "\"을(를) 이름으로 갖는 장소는 존재하지 않습니다: "));
     }
 }
