@@ -21,35 +21,35 @@ public class TransportController {
     }
 
     public void orderPlay() {
-        ExecutorService executor = Executors.newFixedThreadPool(5);
-        PlaceRepo placeRepo = new PlaceRepo(PlacesLoader.loadFromCsv(
-                "src/main/resources/place.csv",
-                "src/main/resources/position.csv"));
-        TransportParser transportParser = new TransportParser(placeRepo);
-        int id;
-        id = 1;
-
-        while(true){
-            try {
-                OutputView.requestShippingInformation();
-
-                String shippingInfoStr = InputView.inputShippingInformation();
-                ShippingInformation shippingInfo = transportParser.parseShippingInformation(shippingInfoStr);
-
-                Time travelTime = transportService.predictTravelTime(shippingInfo.startPlace(),
-                        shippingInfo.endPlace());
-
-                Thread t = new Thread(new ShippingThread(id, travelTime));
-                executor.submit(t);
-
-                id++;
-            } catch (Exception e) {
-                System.out.println("예외 발생: " + e.getMessage());
-                break;
-            }
-        }
-
-        executor.shutdown();
+//        ExecutorService executor = Executors.newFixedThreadPool(5);
+//        PlaceRepo placeRepo = new PlaceRepo(PlacesLoader.loadFromCsv(
+//                "src/main/resources/place.csv",
+//                "src/main/resources/position.csv"));
+//        TransportParser transportParser = new TransportParser(placeRepo);
+//        int id;
+//        id = 1;
+//
+//        while(true){
+//            try {
+//                OutputView.requestShippingInformation();
+//
+//                String shippingInfoStr = InputView.inputShippingInformation();
+//                ShippingInformation shippingInfo = transportParser.parse(shippingInfoStr);
+//
+//                Time travelTime = transportService.predictTravelTime(shippingInfo.startPlace(),
+//                        shippingInfo.endPlace());
+//
+//                Thread t = new Thread(new ShippingThread(id, travelTime));
+//                executor.submit(t);
+//
+//                id++;
+//            } catch (Exception e) {
+//                System.out.println("예외 발생: " + e.getMessage());
+//                break;
+//            }
+//        }
+//
+//        executor.shutdown();
     }
 
     // 배송(이동 시간) 미션

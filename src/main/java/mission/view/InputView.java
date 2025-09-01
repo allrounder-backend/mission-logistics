@@ -13,4 +13,7 @@ public class InputView {
     public static String inputShippingInformation() {
         return Console.readLine();
     }
+    public static String inputYesOrNo() {
+        return Console.readLine();
+    }
 }
