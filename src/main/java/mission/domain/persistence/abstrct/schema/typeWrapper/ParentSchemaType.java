@@ -1,4 +1,4 @@
-package mission.persistence.schema.typeWrapper;
+package mission.domain.persistence.abstrct.schema.typeWrapper;
 
 public class ParentSchemaType {
     private ChildSchemaType fieldDefinition;

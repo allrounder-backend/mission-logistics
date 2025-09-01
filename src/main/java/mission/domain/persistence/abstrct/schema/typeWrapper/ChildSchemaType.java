@@ -1,4 +1,4 @@
-package mission.persistence.schema.typeWrapper;
+package mission.domain.persistence.abstrct.schema.typeWrapper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,9 +51,12 @@ public class ChildSchemaType {
         return new ChildSchemaType(headers, base.getFieldClass(), base.getFieldParseFunction());
     }
 
-    public List<String> getHeaderName(){ return headerName; }
-    public Class<?> getFieldClass(){ return fieldClass;}
     private Function<String, ?> getFieldParseFunction(){ return fieldParseFunction; }
+
+    public List<String> getHeaderName(){ return headerName; }
+
+    public Class<?> getFieldClass(){ return fieldClass;}
+
     public Object getFieldParseResult(String input){
         try{
             return fieldParseFunction.apply(input);

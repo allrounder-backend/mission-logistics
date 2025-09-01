@@ -1,10 +1,10 @@
-package mission.persistence.schema;
+package mission.domain.persistence.table.schema;
 
-import java.util.List;
-import mission.persistence.schema.typeWrapper.ChildSchemaType;
-import mission.persistence.schema.typeWrapper.ParentSchemaType;
+import mission.domain.persistence.abstrct.schema.SchemaTypeImplement;
+import mission.domain.persistence.abstrct.schema.typeWrapper.ChildSchemaType;
+import mission.domain.persistence.abstrct.schema.typeWrapper.ParentSchemaType;
 
-public enum MapRowSchema {
+public enum TableRowSchema implements SchemaTypeImplement {
     ID(new ParentSchemaType(PlaceSchema.ID.getFieldDefinition(), PositionSchema.ID.getFieldDefinition())),
     NAME(new ParentSchemaType(PlaceSchema.NAME.getFieldDefinition())),
     ADDRESS(new ParentSchemaType(PlaceSchema.ADDRESS.getFieldDefinition())),
@@ -13,11 +13,12 @@ public enum MapRowSchema {
 
     ParentSchemaType fieldDefinition;
 
-    MapRowSchema(ParentSchemaType fieldDefinition){
+    TableRowSchema(ParentSchemaType fieldDefinition){
         this.fieldDefinition = fieldDefinition;
     }
 
-    public ParentSchemaType getFieldDefinition(){
-        return fieldDefinition;
+    @Override
+    public ChildSchemaType getFieldDefinition(){
+        return fieldDefinition.getChildFieldDefinition();
     }
 }

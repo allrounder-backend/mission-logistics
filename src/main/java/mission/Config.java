@@ -1,6 +1,6 @@
 package mission;
 
-import mission.persistence.MapTable;
+import mission.domain.persistence.table.MapTable;
 import mission.presentation.controller.LogisticsController;
 import mission.service.MapInitializeService;
 import mission.service.MoveCalculateService;

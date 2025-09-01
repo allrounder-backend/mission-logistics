@@ -1,7 +1,7 @@
 package mission.view;
 
 import java.nio.charset.StandardCharsets;
-import mission.service.dto.TravelTimeCalculateResponse;
+import mission.domain.Time;
 
 public class OutputView {
     public void outputException(Exception e){
@@ -10,7 +10,7 @@ public class OutputView {
         System.out.writeBytes(message.getBytes(StandardCharsets.UTF_8));
     }
 
-    public void outputTimePrediction(TravelTimeCalculateResponse travelTimeCalculateResponse){
+    public void outputTimePrediction(Time travelTimeCalculateResponse){
         String message = "이동 시간은 "+travelTimeCalculateResponse.hour()+"시간 "+
                 travelTimeCalculateResponse.minutes()+"분으로 예측됩니다. ";
         System.out.writeBytes(message.getBytes(StandardCharsets.UTF_8));

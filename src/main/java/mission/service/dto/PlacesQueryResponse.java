@@ -1,6 +1,6 @@
 package mission.service.dto;
 
-import mission.persistence.MapRow;
+import mission.domain.persistence.table.record.TableRow;
 
 public class PlacesQueryResponse {
     int id;
@@ -8,11 +8,11 @@ public class PlacesQueryResponse {
     String address;
     GCSdto gcs;
 
-    public PlacesQueryResponse(MapRow mapRow){
-        id = mapRow.getId();
-        name = mapRow.getName();
-        address = mapRow.getAddress();
-        gcs = new GCSdto(mapRow.getLat(), mapRow.getLng());
+    public PlacesQueryResponse(TableRow tableRow){
+        id = tableRow.getId();
+        name = tableRow.getName();
+        address = tableRow.getAddress();
+        gcs = new GCSdto(tableRow.getLat(), tableRow.getLng());
     }
 
     public int getId() {

@@ -30,4 +30,8 @@ public class SchemaException extends IllegalStateException{
     public static SchemaException ChildSchemaComposingNumberError(){
         return new SchemaException("새 ChildSchemaType를 합성할 때 최소 2개의 ChildSchemaType를 입력해야 합니다.");
     }
+
+    public static SchemaException UnsupportedMethodImplementation(){
+        return new SchemaException("이 함수는 해당 Schema에서 지원되지 않는 함수입니다.");
+    }
 }

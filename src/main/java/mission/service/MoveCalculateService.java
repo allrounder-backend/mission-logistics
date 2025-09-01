@@ -1,14 +1,12 @@
 package mission.service;
 
-import static java.lang.Math.floor;
 import static java.lang.Math.round;
 
 import mission.exception.PersistenceException;
-import mission.persistence.MapRow;
-import mission.persistence.MapTable;
+import mission.domain.persistence.table.MapTable;
 import mission.presentation.dto.TravelTimeCalculateRequest;
 import mission.service.dto.PlacesQueryResponse;
-import mission.service.dto.TravelTimeCalculateResponse;
+import mission.domain.Time;
 import mission.util.DistanceCalculator;
 import mission.util.DistanceCalculator.Unit;
 
@@ -27,7 +25,7 @@ public class MoveCalculateService {
         return new PlacesQueryResponse(mapTable.findByName(placesQueryRequest));
     }
 
-    public TravelTimeCalculateResponse calculateTime(TravelTimeCalculateRequest travelTimeCalculateRequest){
+    public Time calculateTime(TravelTimeCalculateRequest travelTimeCalculateRequest){
         double distance = DistanceCalculator.distance(
                 travelTimeCalculateRequest.startLat(),travelTimeCalculateRequest.startLng(),
                 travelTimeCalculateRequest.endLat(),travelTimeCalculateRequest.endLng(),
@@ -36,9 +34,6 @@ public class MoveCalculateService {
         double speed = distanceUnit.convertFrom(speedAmountPerHour, speedUnit);
         double time = distance / speed;
 
-        int hour = (int) floor(time);
-        int minutes = (int) round(60*(time-hour));
-
-        return new TravelTimeCalculateResponse(hour, minutes);
+        return Time.parseFromDouble(time);
     }
 }

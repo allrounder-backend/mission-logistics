@@ -5,7 +5,7 @@ import mission.presentation.dto.TravelTimeCalculateRequest;
 import mission.service.MapInitializeService;
 import mission.service.MoveCalculateService;
 import mission.service.dto.PlacesQueryResponse;
-import mission.service.dto.TravelTimeCalculateResponse;
+import mission.domain.Time;
 import mission.view.InputView;
 import mission.view.OutputView;
 
@@ -47,7 +47,7 @@ public class LogisticsController {
         TravelTimeCalculateRequest travelTimeCalculateRequest =
                 new TravelTimeCalculateRequest(startPlaceResponse.getGcs(), endPlaceResponse.getGcs());
 
-        TravelTimeCalculateResponse travelTimeCalculateResponse = moveCalculateService.calculateTime(travelTimeCalculateRequest);
+        Time travelTimeCalculateResponse = moveCalculateService.calculateTime(travelTimeCalculateRequest);
         outputView.outputTimePrediction(travelTimeCalculateResponse);
     }
 }
